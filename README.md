@@ -4,7 +4,17 @@
 **TsVC Downloader** 
 <sub>*(the sh\*ty, shoddy, subpar, sucky, shabby, and second-rate vibe coded downloader)*</sub> (`v1.0 alpha`) is a multi-creator download management workbench, live engine test harness, and complete **C# / .NET 10 LTS WPF MVVM** desktop application designed for high-reliability concurrent archiving across multiple creators and platforms (Coomer, CoomerFans, DeviantArt, SimpCity, Discord, Bunkr, Erome, and generic HTTP galleries).
 
----
+## WTF is this?
+This is a little project I started with Google AI Studio.
+After years of trying to get various crowd coded or open source downloaders to do as I wish, I decided I'd give vibe coding a shot. I started with the free tier of AI studio.
+
+I'm a network / infrastructure / cloud engineer by trade. I only know powershell and other languages specific to systems management. I've never developed an app by myself. I have zero education or experience in App Dev. I'm letting my job experience and intuition create the prompts for coding. So, bare with me on this.
+
+Initial public alpha build of TsVC Downloader, featuring a native .NET 10 LTS WPF desktop application and matching interactive workbench for multi-creator media archiving.
+
+I'm looking for testers, bug finders and feature requests. I've tested with Coomer rules and scraping. It seems pretty stable.
+
+Please use the issues area.
 
 ## Features
 
