@@ -6,6 +6,37 @@
 
 ---
 
+## Features
+
+### Dashboard & Live Telemetry
+- **Transfer Activity History & Live Bandwidth Meter:** Positioned above the KPI summary at a matched height. Defaults to a live-updating **1-day** view and supports switching to **Realtime**, **Last X Hours**, **Last X Days**, **Last X Months**, and **All Time**, persisted across restarts in 5-minute buckets (auto-compacted to hourly beyond 14 days).
+- **8-KPI Summary Grid:** Displays real-time Download Speed, DL Total Today, Average/Peak Speed, Active Workers, Estimated Finish, Completed, Retrying, and Failed counts.
+- **Bandwidth by Site & Subdomain Location:** Rolls up per-host speeds, totals, active streams, and share percentages by parent site. Sites start collapsed by default with expandable carets (`▸` / `▾`) and an **Expand All / Collapse All** toggle.
+
+### Job Creator & Queue Control
+- **Flexible New Job Creation:** Includes **New** presets (**Clean Settings**, **Retain Current**, **Load Defaults**) with the last chosen mode remembered automatically for subsequent jobs.
+- **Automatic Site-Aware Renaming:** Detects supported platforms from pasted URLs and selects a compatible rename scheme automatically when renaming is enabled.
+- **Streaming Multi-Page Scraping & Timestamp Preservation:** Crawls all pagination pages and detail subpages across supported sites and begins downloading incrementally as soon as the first file is discovered, filtering out thumbnails, preserving original post/file dates when **Keep Dates** is enabled, and sanitizing invalid filesystem characters while preserving spaces (without inserting underscores).
+- **Queue in Started or Paused Mode:** Add jobs directly to the queue running or paused.
+- **Full Queue Management:** Multi-select rows, run per-job or batch actions via toolbar buttons, row action triggers, or right-click context menus (Start, Pause, Stop, Rerun, Retry Failed, Duplicate, Edit in Creator, Add Direct URLs, Open Folder, Reorder, Remove).
+- **Integrated Collapsible Active Downloads:** Embedded directly beneath the Download Queue as a collapsible section with a caret (auto-opens while transfers run and stays accessible when idle), showing status-aware progress (**Scraping** → **Downloading**), **Downloaded**, **Size**, and live **Speed**.
+- **Site-Grouped Views:** Active Downloads, Completed, Failed, and History entries are grouped by site with collapsible carets.
+
+### Reliability, Concurrency & Anti-Bot Mitigations
+- **Hybrid Fair Scheduling:** Enforces global active-job caps, global worker limits, per-job worker limits, and per-host concurrency caps with anti-starvation tick ageing and `Critical` / `High` / `Normal` / `Low` **Job Priority**.
+- **Creator Session Uniqueness Guard:** Identifies creators by `platform + service + creatorId` and blocks duplicate active sessions to prevent conflicting writes.
+- **Anti-Bot / HTTP 403 & 429 Throttling (.NET 10):** Strictly honors `Retry-After` headers, applies progressive exponential backoff with jitter, caps per-host concurrency, and surfaces HTTP `403` challenges directly to the Error Center.
+- **Engine-Enforced Bandwidth Throttling & Global Proxy:** Async token-bucket rate limiters enforce global and per-job bytes/sec caps inside the stream reader, paired with centralized global proxy settings in **Settings**.
+- **20-Category Error Center & Transparent Verification:** Configurable per-category actions (`Retry`, `Skip`, `PauseJob`, `StopJob`, `MoveToFailedQueue`, `RequireManualIntervention`) and honest **SHA-256 Verified** / **Size Verified** / **Verification Failed** reporting.
+- **File Conflict Manager & Bulk Rename:** Configurable conflict handling plus bulk renaming with metadata matching, collision checks, live preview, and rollback.
+- **Dual Light/Dark Themes & Native WPF Polish:** Consistent themed controls and dialogs (including copy/paste and disabled states), custom release-stage window title (`v1.0 alpha` via `AppReleaseInfo`), and full-page mouse-wheel forwarding when hovering over nested job lists and tables.
+- **Atomic JSON Persistence (No Database):** Stores portable job definitions, runtime metrics, and execution state under `AppData/` using atomic `.tmp` → `.bak` → rename writes.
+
+### Live Loopback Test Harness
+The web workbench includes an Express loopback server (`/api/test-server/file/:fileId`) that streams real binary payloads with deterministic SHA-256 digests, HTTP `206 Partial Content` Range resume, configurable pacing, and fault injection (`400`–`504`, `429`/`503` with `Retry-After`, truncated streams, checksum mismatches) so scheduling, throttling, retries, and verification can be exercised safely offline without hitting external sites.
+
+---
+
 ## Screenshots
 
 Click any thumbnail to view the full-resolution screenshot.
@@ -48,37 +79,6 @@ Click any thumbnail to view the full-resolution screenshot.
     </td>
   </tr>
 </table>
-
----
-
-## Features
-
-### Dashboard & Live Telemetry
-- **Transfer Activity History & Live Bandwidth Meter:** Positioned above the KPI summary at a matched height. Defaults to a live-updating **1-day** view and supports switching to **Realtime**, **Last X Hours**, **Last X Days**, **Last X Months**, and **All Time**, persisted across restarts in 5-minute buckets (auto-compacted to hourly beyond 14 days).
-- **8-KPI Summary Grid:** Displays real-time Download Speed, DL Total Today, Average/Peak Speed, Active Workers, Estimated Finish, Completed, Retrying, and Failed counts.
-- **Bandwidth by Site & Subdomain Location:** Rolls up per-host speeds, totals, active streams, and share percentages by parent site. Sites start collapsed by default with expandable carets (`▸` / `▾`) and an **Expand All / Collapse All** toggle.
-
-### Job Creator & Queue Control
-- **Flexible New Job Creation:** Includes **New** presets (**Clean Settings**, **Retain Current**, **Load Defaults**) with the last chosen mode remembered automatically for subsequent jobs.
-- **Automatic Site-Aware Renaming:** Detects supported platforms from pasted URLs and selects a compatible rename scheme automatically when renaming is enabled.
-- **Streaming Multi-Page Scraping & Timestamp Preservation:** Crawls all pagination pages and detail subpages across supported sites and begins downloading incrementally as soon as the first file is discovered, filtering out thumbnails, preserving original post/file dates when **Keep Dates** is enabled, and sanitizing invalid filesystem characters while preserving spaces (without inserting underscores).
-- **Queue in Started or Paused Mode:** Add jobs directly to the queue running or paused.
-- **Full Queue Management:** Multi-select rows, run per-job or batch actions via toolbar buttons, row action triggers, or right-click context menus (Start, Pause, Stop, Rerun, Retry Failed, Duplicate, Edit in Creator, Add Direct URLs, Open Folder, Reorder, Remove).
-- **Integrated Collapsible Active Downloads:** Embedded directly beneath the Download Queue as a collapsible section with a caret (auto-opens while transfers run and stays accessible when idle), showing status-aware progress (**Scraping** → **Downloading**), **Downloaded**, **Size**, and live **Speed**.
-- **Site-Grouped Views:** Active Downloads, Completed, Failed, and History entries are grouped by site with collapsible carets.
-
-### Reliability, Concurrency & Anti-Bot Mitigations
-- **Hybrid Fair Scheduling:** Enforces global active-job caps, global worker limits, per-job worker limits, and per-host concurrency caps with anti-starvation tick ageing and `Critical` / `High` / `Normal` / `Low` **Job Priority**.
-- **Creator Session Uniqueness Guard:** Identifies creators by `platform + service + creatorId` and blocks duplicate active sessions to prevent conflicting writes.
-- **Anti-Bot / HTTP 403 & 429 Throttling (.NET 10):** Strictly honors `Retry-After` headers, applies progressive exponential backoff with jitter, caps per-host concurrency, and surfaces HTTP `403` challenges directly to the Error Center.
-- **Engine-Enforced Bandwidth Throttling & Global Proxy:** Async token-bucket rate limiters enforce global and per-job bytes/sec caps inside the stream reader, paired with centralized global proxy settings in **Settings**.
-- **20-Category Error Center & Transparent Verification:** Configurable per-category actions (`Retry`, `Skip`, `PauseJob`, `StopJob`, `MoveToFailedQueue`, `RequireManualIntervention`) and honest **SHA-256 Verified** / **Size Verified** / **Verification Failed** reporting.
-- **File Conflict Manager & Bulk Rename:** Configurable conflict handling plus bulk renaming with metadata matching, collision checks, live preview, and rollback.
-- **Dual Light/Dark Themes & Native WPF Polish:** Consistent themed controls and dialogs (including copy/paste and disabled states), custom release-stage window title (`v1.0 alpha` via `AppReleaseInfo`), and full-page mouse-wheel forwarding when hovering over nested job lists and tables.
-- **Atomic JSON Persistence (No Database):** Stores portable job definitions, runtime metrics, and execution state under `AppData/` using atomic `.tmp` → `.bak` → rename writes.
-
-### Live Loopback Test Harness
-The web workbench includes an Express loopback server (`/api/test-server/file/:fileId`) that streams real binary payloads with deterministic SHA-256 digests, HTTP `206 Partial Content` Range resume, configurable pacing, and fault injection (`400`–`504`, `429`/`503` with `Retry-After`, truncated streams, checksum mismatches) so scheduling, throttling, retries, and verification can be exercised safely offline without hitting external sites.
 
 ---
 
