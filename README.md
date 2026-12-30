@@ -38,14 +38,6 @@ Click any thumbnail to view the full-resolution screenshot.
       <sub><strong>Settings &amp; 20-Category Error Rules</strong></sub>
     </td>
   </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <a href="docs/screenshots/blueprint-net10.png">
-        <img src="docs/screenshots/blueprint-net10.png" alt="TsVC Downloader C# .NET 10 LTS WPF Solution Blueprint and ZIP Exporter" width="360" />
-      </a><br />
-      <sub><strong>.NET 10 LTS WPF Blueprint &amp; Exporter</strong></sub>
-    </td>
-  </tr>
 </table>
 
 ---
@@ -140,7 +132,6 @@ All scrapers support **streaming discovery** (downloads start as soon as the fir
 
 ## Automated Engine Tests
 
-Open **Blueprint (.NET 10) → Automated Tests** and click **Run All Tests** to verify:
 - Creator session uniqueness (`platform + service + creatorId`)
 - Global concurrency cap enforcement across simultaneous jobs
 - Retry delay strategies (`Fixed`, `Progressive`, `Custom`, and `Retry-After` precedence)
