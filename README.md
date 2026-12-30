@@ -1,5 +1,5 @@
 # TsVC Downloader
-(The sh#tty, shoddy, subpar, sucky, shabby, and second-rate vibe coded downloader)
+The sh#tty, shoddy, subpar, second-rate vibe coded downloader
 
 **TsVC Downloader** <sub>*(the sh#tty, shoddy, subpar, second-rate vibe coded downloader)*</sub> (`v1.0 alpha`) is a multi-creator download management workbench, live engine test harness, and complete **C# / .NET 10 LTS WPF MVVM** desktop application designed for high-reliability concurrent archiving across multiple creators and platforms (Coomer, CoomerFans, DeviantArt, SimpCity, Discord, Bunkr, Erome, and generic HTTP galleries).
 
