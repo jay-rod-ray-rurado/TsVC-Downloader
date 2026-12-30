@@ -6,6 +6,7 @@
 
 ## WTF is this?
 This is a little project I started with Google AI Studio.
+
 After years of trying to get various crowd coded or open source downloaders to do as I wish, I decided I'd give vibe coding a shot. I started with the free tier of AI studio.
 
 I'm a network / infrastructure / cloud engineer by trade. I only know powershell and other languages specific to systems management. I've never developed an app by myself. I have zero education or experience in App Dev. I'm letting my job experience and intuition create the prompts for coding. So, bare with me on this.
