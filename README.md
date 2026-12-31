@@ -2,6 +2,8 @@
 
 > **(The sh#tty, shoddy, subpar, sucky, shabby, and second-rate vibe coded downloader)**
 
+**Releases:** https://github.com/jay-rod-ray-rurado/TsVC-Downloader/releases
+
 **Support & Feature Requests:** [https://github.com/jay-rod-ray-rurado/TsVC-Downloader/issues](https://github.com/jay-rod-ray-rurado/TsVC-Downloader/issues)
 
 ---
