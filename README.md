@@ -10,7 +10,13 @@
 
 ## WTF is this?
 
-**TsVC Downloader** is a native Windows **C# / .NET 10 LTS WPF** multi-creator batch media downloader built for anyone tired of juggling fragile CLI flags, broken one-off scripts, and browser extensions that stall on large galleries. Paste a creator, post, album, or direct media URL, configure your folder/naming template and filters once, and let the concurrent engine stream, throttle, retry, verify, and log everything locally—no database required.
+This is a little project I started with Google AI Studio.
+
+After years of trying to get various crowd coded or open source downloaders to do as I wish, I decided I'd give vibe coding a shot. I started with the free tier.
+
+I'm a network / infrastructure / cloud engineer by trade. I only know languages specific to systems management. I've never developed an app. I have zero education or experience in App Dev. I'm using my job experience and intuition from working with dev and product teams to create the prompts for coding. So, bare with me on this.
+
+I'm looking for testers, bug finders and feature requests.  Please use the issues area.
 
 ---
 
