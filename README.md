@@ -1,6 +1,6 @@
 # <img src="public/assets/logo.png" alt="TsVC Downloader Logo" width="38" height="38" align="absmiddle" /> TsVC Downloader
 
-> **(The sh#tty, shoddy, subpar, sucky, shabby, and second-rate vibe coded downloader)**
+> **(The sh#tty, shoddy, subpar, second-rate vibe coded downloader)**
 
 **Releases:** https://github.com/jay-rod-ray-rurado/TsVC-Downloader/releases
 
