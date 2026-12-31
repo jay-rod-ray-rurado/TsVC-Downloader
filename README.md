@@ -14,7 +14,7 @@ This is a little project I started with Google AI Studio.
 
 After years of trying to get various crowd coded or open source downloaders to do as I wish, I decided I'd give vibe coding a shot. I started with the free tier.
 
-I'm a network / infrastructure / cloud engineer by trade. I only know languages specific to systems management. I've never developed an app. I have zero education or experience in App Dev. I'm using my job experience and intuition from working with dev and product teams to create the prompts for coding. So, bare with me on this.
+I only know some languages specific to systems management. I've never developed an app. I have zero education or experience in App Dev. I have worked on many project teams as a technical resource or advisor.  I'm using my job experience and intuition to create the prompts for coding. So, bare with me on this.
 
 I'm looking for testers, bug finders and feature requests.  Please use the issues area.
 
