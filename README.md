@@ -67,8 +67,24 @@ Click any thumbnail to view the full-resolution screenshot.
 ## Changelog Summary
 
 - **`v1.0 alpha3`** — Active Release Track: Development has moved to v1.0 alpha3
-- **`v1.0 alpha2`** — Added WhatIf dry-run mode, selectable/exportable diagnostic logs, **3 new site scrapers** (with single-stream worker locking and parent-site CDN rollup), System/ADA/CVD themes, Mbps bandwidth controls, portable Backup & Restore, About tab, Dashboard Active Downloads card, collapsed history groups, fixed size-limit skip false positives, and refreshed documentation/screenshots.
-- **`v1.0 alpha1`** — Initial `.NET 10 LTS` WPF release with streaming discovery, concurrent workers, token-bucket throttling, range resume, SHA-256 verification, atomic JSON checkpoints, and multi-site scraping (**DeviantArt**, **Discord**, **Pixeldrain**, **Dropbox**, **Google Drive**, **Generic HTTP**, plus **7 additional creator/media sites**).
+- **`v1.0 alpha2`** 
+  - Added WhatIf dry-run mode,
+  -  selectable/exportable diagnostic logs,
+  -  3 new site scrapers (with single-stream worker locking and parent-site CDN rollup),
+  -  UI - System/ADA/CVD themes, Mbps bandwidth controls, About tab, Dashboard Active Downloads card, collapsed history groups,
+  -  Portable Backup & Restore,
+  -  fixed size-limit skip false positives,
+  -  and refreshed documentation/screenshots.
+- **`v1.0 alpha1`** — Initial `.NET 10 LTS` WPF release with
+  - Multi-site scraping (**DeviantArt**, **Discord**, **Pixeldrain**, **Dropbox**, **Google Drive**, **Generic HTTP**,
+    - plus **7 additional creator/media sites**).
+  - streaming discovery,
+  - concurrent workers,
+  - token-bucket throttling,
+  - range resume,
+  - SHA-256 verification,
+  - atomic JSON checkpoints,
+  
 
 ---
 
